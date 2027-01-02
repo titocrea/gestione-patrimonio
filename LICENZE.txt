@@ -1,3 +1,5 @@
+Gestione patrimonio, versione 25.
+
 Mastro usa questi caratteri, tutti con licenza SIL Open Font License 1.1.
 
 ==== besley ====
