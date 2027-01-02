@@ -1,4 +1,4 @@
-Gestione patrimonio, versione 28.
+Gestione patrimonio, versione 29.
 
 Mastro usa questi caratteri, tutti con licenza SIL Open Font License 1.1.
 

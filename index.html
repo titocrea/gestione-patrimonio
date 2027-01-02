@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';connect-src https://cdn.jsdelivr.net https://latest.currency-api.pages.dev https://script.google.com https://script.googleusercontent.com;manifest-src 'self';worker-src 'self';img-src 'self' data: blob:;font-src data:;style-src 'unsafe-inline';base-uri 'none';form-action 'none';script-src 'sha256-zkhqU60gX5d6GGOpz8yOslnJTNMxuVi5qGmchtVK8YY=' 'sha256-8rzGdXL+eTYPUmyCFPfQ4lUpGjdc/spWRzYPKP/0uYM=' 'sha256-xLNWuO0wKkFv/Tozqt5+k0Xyyj+GJ9c9bxkVBO3awKQ='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';connect-src https://cdn.jsdelivr.net https://latest.currency-api.pages.dev https://script.google.com https://script.googleusercontent.com;manifest-src 'self';worker-src 'self';img-src 'self' data: blob:;font-src data:;style-src 'unsafe-inline';base-uri 'none';form-action 'none';script-src 'sha256-yjHzjECiDV8DrLGKCShnp6W9OA/N1pVQR3oAUndP1F0=' 'sha256-zVHF7c0utnWXdxoyNJwdhJ1jo6lotd9hUoRgOtZf3Ow=' 'sha256-NT3zBDUBx9AUkF+oSSVjt38QDC7GENsFV3VacuAVnpg='">
 <title>Gestione patrimonio</title>
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Patrimonio"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0f3b2a">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="maialino-192.png"><link rel="apple-touch-icon" href="maialino-180.png">
@@ -32,7 +32,7 @@ main{overflow-y:auto;overflow-x:hidden;padding:14px 18px 22px;background:var(--p
 .gg{display:flex;align-items:center;gap:12px;font:600 14px/1.3 var(--fd);color:var(--dim);padding:18px 0 6px}.gg:before,.gg:after{content:"";flex:1;border-top:1px solid #1d5a4266}
 .io{align-self:flex-end;max-width:84%;margin:12px 0 4px;padding:9px 16px 10px;background:var(--verde);color:#f7efd6;border-radius:3px;outline:1px solid #f7efd673;outline-offset:-4px;box-shadow:0 1px 3px #0005;overflow-wrap:anywhere}
 .ris{position:relative;padding:9px 0 10px;border-bottom:1px solid var(--riga)}.risp{border-bottom:3px double var(--verde);margin-bottom:6px}
-.r1{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.r1 button{text-align:left;overflow-wrap:anywhere;min-height:26px;font-size:17px}.imp{font:700 17px/1.35 var(--fd);white-space:nowrap}.imp.in,.en td.n,td.n.en,b.en{color:var(--entra)}.imp.out,.us td.n,.us .gr,.us .el b,td.n.us,b.us,.us thead th:first-child,.f.us h3{color:var(--rosso)}.us .el b.en{color:var(--entra)}.us td.n.z,.en td.n.z{color:var(--dim)}
+.r1{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.r1 button{text-align:left;overflow-wrap:anywhere;min-height:26px;font-size:17px}.imp{flex:none;font:700 17px/1.35 var(--fd);white-space:nowrap}.imp.in,.en td.n,td.n.en,b.en{color:var(--entra)}.imp.out,.us td.n,.us .gr,.us .el b,td.n.us,b.us,.us thead th:first-child,.f.us h3{color:var(--rosso)}.us .el b.en{color:var(--entra)}.us td.n.z,.en td.n.z{color:var(--dim)}
 .r2{display:flex;flex-wrap:wrap;align-items:center;gap:0 11px;font-size:15px;color:var(--dim);min-height:30px}
 .r2 select{field-sizing:content;appearance:none;-webkit-appearance:none;max-width:100%;height:30px;color:var(--ink);text-decoration:underline;text-decoration-color:#1d5a42;text-underline-offset:4px}.r2 select.vuota{color:#8a4b00;font-weight:700}
 .r2 button{height:28px;padding:0 9px;border:1px solid #1d5a4280;border-radius:3px;color:var(--dim)}.r2 button[aria-pressed=true]{color:var(--ink);border-color:var(--verde)}
@@ -116,6 +116,9 @@ const REGOLE=[
  ['Cibo','out',/\b(bar|caffe|cornett\w*|cappuccin\w*|colazion\w*|aperitiv\w*|spritz|birr[ae]|cocktail|cen[ae]|pranz\w*|ristorant\w*|pizz\w*|sushi|kebab|panin\w*|gelat\w*|mcdonald\w*)\b/],
  ['Salute e cura','out',/\b(farmaci\w*|medicin\w*|parafarmacia|barbier\w*|parrucchier\w*|taglio (di )?capelli|dentist\w*|medic[oa]|visita|analisi|skincare|crem[ae]|shampoo|retinoide|creatina|integrator\w*|proteine)\b/],
  ['Acquisti','out',/\b(amazon|zara|vinted|scarp\w*|magli\w*|pantalon\w*|jeans|giacc\w*|felp\w*|libr[oi]|lego|custodia|ordine)\b/],
+ ['Salute e cura','out',/\b(kiko|sephora|douglas|trucc\w*|profum\w*|deodorant\w*|sapone|bagnoschiuma|dentifricio|rasoi\w*|latte detergente)\b/],
+ ['Cibo','out',/\b(mc ?donald\w*|mc|burger\w*|hamburger\w*|kfc|poke\w*|trattoria|osteria|rosticceria|pasticceria|panetteria|panificio|alimentari|deliveroo|glovo|just ?eat|crai|todis|penny|aldi|sigma|sisa|pane|latte|acqua|carne|pollo|pesce|uova|prosciutto|salame|formagg\w*|mozzarell\w*|yogurt|biscott\w*|patatin\w*|snack|merenda|cibo)\b/],
+ ['Acquisti','out',/\b(legami|tiger|ikea|zalando|shein|temu|decathlon|primark|bershka|mediaworld|unieuro|euronics|pupazz\w*|caric(?:atore|abatterie)|cover|cuffie|zaino|borsa|ombrello|quadern\w*|penn[ae])\b/],
  ['Borsa di studio','in',/\bborsa di studio\b/],
  ['Rientro deposito','in',/\b(deposito|vincolat\w*)\b/],
  ['Proventi investimenti','in',/\b(interess\w*|cedol\w*|dividend\w*|provent\w*)\b/],
@@ -215,7 +218,7 @@ function descrizione(t,a,P=[]){
  if(a){let ok=0;t=t.replace(/(?:€\s*)?\d[\d.]*(?:,\d{1,2})?(?!\s*mesi)(\s*(?:€|euro)(?![a-z]))?/gi,x=>!ok&&cent(x.replace(/[^\d.,]/g,''))===a?(ok=1,' '):x)}
  t=t.replace(/^\s*il \d{1,2}\b/i,' ');
  let d=' '+t.replace(/,?\s*(e )?\S+ mi deve .*$/i,'').replace(/^\s*(?:e |poi |anche |inoltre )+/i,'').replace(/\b(bonifico|regalo|prestito|ricarica|rimborso) di\s+(?=(?:a|ad|al|alla|da|dal|dalla|per)\s)/i,'$1 ')+' ';
- d=d.replace(/\b(oggi|altroieri|ieri l['’]altro|l['’]altro ieri|ieri|avantieri|stamattina|stasera|ho (speso|pagato|preso|comprato|dato|messo)|speso|pagat[oa])\b/gi,' ')
+ d=d.replace(/\b(oggi|altroieri|ieri l['’]altro|l['’]altro ieri|ieri|avantieri|stamattina|stasera|ho (speso|pagato|preso|comprato|dato|messo)|spes[oi]|pagat[oa])\b/gi,' ')
   .replace(new RegExp('(?:€\\s*)?(?:'+NUM+')\\s*(?:€|euro)(\\s*e\\s*\\d{1,2}\\b)?','gi'),' ')
   .replace(/\b(in contanti|contanti|cash|con (la|il) (carta|bancomat)|col bancomat)\b/gi,' ')
   .replace(/\bho prelevato\b/i,'Prelievo').replace(/\binvestit[oi]\b/i,'Investimento').replace(/\s+/g,' ').replace(/ ,/g,',').trim().replace(new RegExp('^(?:'+GIO+')(?=[\\s,:]|$)[,:]?\\s*|(?<! d[ia]) (?:'+GIO+')$','i'),'').replace(/^(,|di|al|allo|alla|ai|da|dal|dalla|in|per|la|il|un|una)\s+/i,'').replace(/^(,|di|al|allo|alla|ai|da|dal|dalla|in|per)\s+/i,'').replace(/^(?:ho )?(?:ricevut[oi]|incassat[oi]|acquistat[oi]|comprat[oi]|mandat[oi]|inviat[oi]|fatto|fare|acquistare|comprare|prendere|pagare)\s+(?=\S)/i,'').replace(/^(?:un|uno|una|il|lo|la|gli|dei|degli|delle|della|del|di)\s+|^(?:un|l)'\s*/i,'').replace(/^mess[oi] (di )?(?=\S)/i,'').replace(/§\s*/,'da ').replace(/\bicloud\b/gi,'iCloud').replace(/\s+(di|da|a|su|con)$/i,'').replace(/[\s,;.]+$/,'');
@@ -227,7 +230,7 @@ function leggi(testo,oggi,imparate={},portali=PORTALI,forza=''){
  const T=cifre(testo);let s=norm(T),m,cred=0,chi='';const d=data(s,oggi),e={txt:testo,d,desc:'',acc:portale(s,portali)};
  if(/\bdevo (dare |ridare )?\d/.test(s))return{errore:'debito',txt:testo};
  if(m=s.match(new RegExp("\\b([a-z]+) mi deve (?:dare |ridare )?("+NUM+")"))){cred=cent(m[2]);chi=m[1];s=s.replace(m[0],' ')}
- else if(m=s.match(new RegExp("("+NUM+")\\s*(?:€|euro)?\\s*(?:sono|li ho anticipati|anticipati)\\s+(?:di|per|a) ([a-z]+)"))){cred=cent(m[1]);chi=m[2];s=s.replace(m[0],' ')}
+ else if(m=s.match(new RegExp("("+NUM+")\\s*(?:€|euro)?\\s*(?:sono|li ho anticipati|anticipati)\\s+(?:di|per|a) (?!(?:il|lo|la|le|i|gli|un|uno|una)\\b)([a-z]+)"))){cred=cent(m[1]);chi=m[2];s=s.replace(m[0],' ')}
  // importo: prima quelli con €, altrimenti il primo numero che non sia data o durata
  const pulito=s.replace(/\bper \d{1,2} mesi\b/g,' ').replace(/\b\d{1,2}\/\d{1,2}(\/\d{2,4})?\b/g,' ').replace(new RegExp('\\b\\d{1,2} ('+MESI.join('|')+')\\b','g'),' ');
  const seg=[...pulito.matchAll(new RegExp("(?:€\\s*("+NUM+"))|(?:("+NUM+")\\s*(?:euro|eur)\\b)|(?:("+NUM+")\\s*"+EUF+")",'g'))].map(x=>x[1]||x[2]||x[3]);
@@ -247,20 +250,43 @@ function leggi(testo,oggi,imparate={},portali=PORTALI,forza=''){
  if(e.cat==='Prestiti'&&(m=s.match(/\b([a-z]+) mi (?:ha|hanno) prestat/)||s.match(/\bprestito (?:da|di) ([a-z]+)/)))e.who=cap(m[1]);
  if(e.cat==='Debiti'&&!e.who&&(m=s.match(/\b(?:ridato|restituito|rimborsato|prestato)\b.*?\b(?:a|ad|al|alla) ([a-z]+)/)||s.match(/\bdebito (?:con|verso|a|di) ([a-z]+)/))){e.who=cap(m[1]);e.desc=/prestato/.test(s)?'Prestito a '+e.who:/debito/.test(s)?e.desc:'Restituiti a '+e.who}
  return e}
+// "8 euro anticipati a Luca per il pane", "ho anticipato 20 euro a mamma": soldi prestati (Debiti, li rivuole); "Luca ha anticipato 15 euro per il cinema": spesa a debito.
+// Serve un importo solo: "cena 40 euro, 20 anticipati per Luca" resta una cena da 40 con 20 da riavere
+const FAMIGLIA=/^(mamma|pap[aà]|babbo|nonn[aoi]|zi[aoi]|fratell\w*|sorell\w*|cugin\w*|amic\w*|ragazz\w*|coinquilin\w*)$/i;
+function anticipata(p){const i=p.search(/\banticipat[oiae]\b/i);if(i<0||/\b(li|le|ne|me li|sono|cui)\s+(?:ho\s+)?anticipat/i.test(p))return null;
+ const q=p.replace(/\bper \d+ mesi\b|\b\d{1,2}\/\d{1,2}(\/\d{2,4})?\b/gi,x=>' '.repeat(x.length)).replace(new RegExp('\\b(?:il\\s+)?\\d{1,2} ('+MESI.join('|')+')\\b|\\bil \\d{1,2}\\b(?!\\s*(?:€|euro|[.,]\\d))','gi'),x=>' '.repeat(x.length)),n=[...q.matchAll(new RegExp('(?:€\\s*)?('+NUM+')(\\s*(?:€|euro\\b))?','gi'))],sol=n.filter(x=>/€|euro|[.,]\d/i.test(x[0])),x=sol.length===1?sol[0]:!sol.length&&n.length===1?n[0]:null,vic=n.find(y=>y.index<i&&/^\s*(?:(?:che )?ho )?$/i.test(p.slice(y.index+y[0].length,i)));if(!x||vic&&vic!==x)return null; // "cena 40 euro, 20 anticipati"
+
+ const togli=(t,a,b)=>t.slice(0,a)+' '.repeat(b-a)+t.slice(b);let r=togli(p,x.index,x.index+x[0].length),chi,ant=0,m=r.match(/(^|\s)([a-zà-ú]{3,})\s+(?:mi |ci )?(?:ha|hanno) anticipat[oiae]\b/i);
+ if(m&&!/^(che|chi|non)$/i.test(m[2])){ant=1;chi=m[2];r=togli(r,m.index,m.index+m[0].length).replace(/\bper (?:me|noi)\b/i,' ')}
+ else{const dopo=r.slice(i);m=dopo.match(/^anticipat[oiae]\s+(?:a|ad|al|alla)\s+(?:(?:mi[oa]|il|la|lo)\s+)*([a-zà-ú]+)/i);if(!m){m=[...dopo.matchAll(/\b(?:a|ad|al|alla|per)\s+(?:(?:mi[oa]|il|la|lo)\s+)*([A-Za-zÀ-ú]+)/g)].find(y=>/^[A-ZÀ-Ú]/.test(y[1])||FAMIGLIA.test(y[1]))}if(!m)return null;chi=m[1];r=togli(r,i+m.index,i+m.index+m[0].length)}
+ r=r.replace(/\b(?:(?:che )?(?:ho|abbiamo) )?anticipat[oiae]\b/gi,' ').replace(/\b(?:che )?ho\s*$/i,' ').replace(/^\s*(?:(?:e|poi|ho)\s+)+/i,'').replace(/\s+/g,' ').trim();
+ return{chi:cap(chi.toLowerCase()),a:x[1],che:r,ant}}
+// un rimborso solo per più anticipi della stessa persona ("Luca mi ha ridato 30" per 10 e 20): una voce per ogni anticipo, dal più vecchio; l'eventuale resto rimane sciolto
+function ripartisci(e,voci){if(e.cat!=='Rimborsi'||e.per||!e.who||collega(e,voci))return[e];const c=voci.filter(s=>s.k==='out'&&s.id&&s.who===e.who&&s.d<=e.d&&aperto(s,voci)>0);if(!c.length||c.length<2&&aperto(c[0],voci)>=e.a)return[e];
+ let r=e.a;const o=[];for(const s of c){const q=Math.min(r,aperto(s,voci));if(q>0)o.push({...e,a:q,per:s.id});r-=q;if(!r)break}if(r)o.push({...e,a:r});return o}
 // Ogni movimento della frase diventa una voce a sé, anche entrate, uscite e giroconti insieme: "3 euro caffè, 12 benzina e ho ricevuto 50 euro da nonna".
 // Data e verbo valgono finché non ne arriva un altro; un conto nominato una volta sola vale per tutte le voci dello stesso tipo che non ne hanno uno.
 function leggiTutto(testo,oggi,imparate={},portali=PORTALI){
  // "devo 15 euro a Luca per la benzina": Luca ha anticipato, è una spesa a debito
  const una=(p,f)=>{const e=una0(p,f);return!e.errore&&e.d>oggi?{errore:'futuro',txt:testo}:e},una0=(p,f)=>{const dv=p.match(new RegExp("\\bdevo (?:dare |ridare )?("+NUM+")\\s*(?:€|euro)? (?:a|ad|al|alla) ([a-zà-ú]+) per (?:(?:la|il|lo|le|i|gli|una?)\\s+|l')?(.+)$",'i'));
+  const an=anticipata(p);if(an){if(an.ant&&!/[a-z]{3}/i.test(an.che))return leggi(an.chi+' mi ha prestato '+an.a+' euro',oggi,imparate,portali);const e=leggi(an.a+' euro '+(/[a-z]{3}/i.test(an.che)?an.che:'di anticipo'),oggi,imparate,portali);if(!e.errore){for(const k of['usc','cred','nl','dub','to'])if(k!=='usc'||!an.ant)delete e[k];e.k='out';e.acc=portale(norm(an.che),portali,'out');e.who=an.chi;if(an.ant){e.ant=1;if(!e.cat)e.cat=categoria(norm(an.che),'out',imparate);return e}
+   return{...e,cat:'Debiti',desc:/[a-z]{3}/i.test(norm(an.che).replace(DATAS,' '))?e.desc:'Anticipati a '+(FAMIGLIA.test(an.chi)?an.chi.toLowerCase():an.chi)}}}
   if(dv&&!/\d\s*(€|euro)|€\s*\d/i.test(p.slice(0,dv.index)+' '+dv[3])){const e=leggi(dv[1]+' euro '+dv[3],oggi,imparate,portali);if(!e.errore&&e.k==='out')return{...e,ant:1,who:cap(dv[2]),d:data(norm(p),oggi)}}return leggi(p,oggi,imparate,portali,f)};
- const T=dateScritte(cifre(testo),oggi),pz=T.split(/\s*[;\n]\s*|\.\s+(?=\D*\d)|,(?!\d)\s*|\s+(?:e|ed)\s+(?=[^,;]*\d)|\s+(?:pi[uù]|poi|inoltre|mentre)\s+/i).filter(Boolean),gr=[];
+ const T=dateScritte(cifre(testo),oggi),DATAS=/\b(oggi|ieri|altroieri|avantieri|stamattina|stasera|in contanti|contanti|con|carta|il|del)\b|\d+/g,gr=[];
  const imp=p=>/\d/.test(p.replace(/\bper \d+ mesi\b|\b\d{1,2}\/\d{1,2}(\/\d{2,4})?\b/gi,'').replace(new RegExp('\\b(il\\s+)?\\d{1,2} ('+MESI.join('|')+')\\b|\\bil \\d{1,2}\\b|\\btrading 212\\b','gi'),''));
  const parole=p=>/[a-z]{3}/i.test(norm(p).replace(/\b(euro|oggi|ieri|con|carta|contanti|bancomat)\b/g,''));
- for(const p of pz){const u=gr[gr.length-1],debito=/ mi deve |\bsono di |anticipat/i.test(' '+p);
+ // «e» separa solo fra due pezzi che hanno ciascuno il suo importo: "gelato per me e Luca 7,50" è uno solo
+ const conE=p=>{const o=[],t=p.split(/\s+(?:e|ed)\s+/i),s=p.match(/\s+(?:e|ed)\s+/gi)||[];t.forEach((x,i)=>{if(i&&imp(o.at(-1))&&imp(x))o.push(x);else if(i)o[o.length-1]+=s[i-1]+x;else o.push(x)});return o};
+ // punto e virgola e a capo separano sempre; gli altri segni solo se il pezzo sta in piedi da solo
+ const pz=T.split(/\s*[;\n]\s*/).filter(Boolean).flatMap((f,j)=>f.split(/\.\s+(?=\D*\d)|,(?!\d)\s*|\s+(?:pi[uù]|poi|inoltre|mentre)\s+/i).filter(Boolean).flatMap(conE).map((p,i)=>({p,forte:j&&!i})));
+ for(const{p,forte}of pz){const an=anticipata(p),u=gr[gr.length-1],debito=/ mi deve |\bsono di |anticipat/i.test(' '+p)&&!(an&&(forte||/[a-z]{3}/i.test(an.che)));
   if(u&&(debito||!imp(p)||!imp(u)||!parole(p)||!parole(u)))gr[gr.length-1]=u+', '+p;else gr.push(p)}
  if(gr.length<2){const e=una(T);if(!e.errore||e.txt)e.txt=testo;return[e]}
  const DATA=new RegExp("\\b(oggi|ieri|altroieri|avantieri|stamattina|stasera|"+GIORNI.join('|')+")\\b|\\b\\d{1,2}\\/\\d{1,2}\\b|\\b\\d{1,2} ("+MESI.join('|')+")\\b|\\b(il|del) \\d{1,2}\\b(?!\\s*("+EUF+"|euro|[.,]\\d))"),tutti=trovaConti(norm(T),portali.filter(liquido)),o=[];let g=oggi,k='';
- for(const p of gr){const s=norm(p),e=una(p,k);if(e.errore)return[{...e,txt:testo}];if(DATA.test(s))g=e.d;e.d=g;if(e.k!=='giro')k=e.k;e.txt=testo;if(e.k!=='giro'&&!e.nl&&!trovaConti(s,portali.filter(liquido)).length)e.eredita=1;o.push(e)}
+ for(const p of gr){const s=norm(p),e=una(p,k);if(e.errore)return[{...e,txt:testo}];if(DATA.test(s))g=e.d;e.d=g;
+  // "treno 45 per me e 45 per Luca": il secondo importo è della stessa cosa
+  const per=p.match(new RegExp('^(?:€\\s*)?(?:'+NUM+')\\s*(?:€|euro)?\\s+(per [A-ZÀ-Ú][a-zà-ú]+)$')),pr=o.at(-1);if(per&&pr&&e.k==='out'&&pr.k==='out'&&!e.cat){e.desc=pr.desc.replace(/ per me$/i,'')+' '+per[1];e.cat=pr.cat;if(pr.usc)e.usc=1;delete e.dub}
+  if(e.k!=='giro')k=e.k;e.txt=testo;if(e.k!=='giro'&&!e.nl&&!trovaConti(s,portali.filter(liquido)).length)e.eredita=1;o.push(e)}
  if(tutti.length===1){const x=tutti[0],w=o.find(e=>!e.eredita&&(e.acc===x.n||e.to===x.n));for(const e of o)if(e.eredita&&w&&w.k===e.k&&w.d===e.d)e.acc=x.n}
  for(const e of o)delete e.eredita;return o}
 const cap=s=>s[0].toUpperCase()+s.slice(1);
@@ -462,7 +488,7 @@ function schede(S,oggi,ora=''){
  // giroconti e nuovi valori dei beni: senza questi i saldi non tornano con i due registri
  const spo=S.voci.filter(e=>e.k==='giro'&&e.a).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0).map(e=>[seriale(e.d),e.a/100,e.val?'Nuovo valore':testo(e.acc),testo(e.to),testo(e.desc)]);
  return[registro,patrimonio,rendiconti,scheda('Spostamenti',[{n:'Spostamenti tra conti',bg:'#5f6368',fg:'#ffffff',col:[['Data','d',105],['Ammontare Cifra','e',120],['Da','t',175],['A','t',330],['Specifica','t',330]],r:spo}])]}
-if(typeof module!=='undefined')module.exports={indizi,trovaContanti,accoppia,confrontaNote,leggiExcel,scegliSchede,schede,attese,seriale,leggiPagamento,cifraMista,trovaConti,sposta,conBene,leggiValore,liquido,uguali,radice,saldaDebito,FOGLIO,FISSE,ennesima,scadenze,prossima,maturate,alMese,leggiRicorrenza,natura,fuori,collega,aperto,mappa,categoria,REGOLE,cap,cifre,cent,iso,daIso,spostato,GIORNI,leggi,leggiTutto,rendiconto,saldi,importa,nuove,daFoglio,piuMesi,norm,MESI,CATEGORIE};
+if(typeof module!=='undefined')module.exports={anticipata,ripartisci,indizi,trovaContanti,accoppia,confrontaNote,leggiExcel,scegliSchede,schede,attese,seriale,leggiPagamento,cifraMista,trovaConti,sposta,conBene,leggiValore,liquido,uguali,radice,saldaDebito,FOGLIO,FISSE,ennesima,scadenze,prossima,maturate,alMese,leggiRicorrenza,natura,fuori,collega,aperto,mappa,categoria,REGOLE,cap,cifre,cent,iso,daIso,spostato,GIORNI,leggi,leggiTutto,rendiconto,saldi,importa,nuove,daFoglio,piuMesi,norm,MESI,CATEGORIE};
 </script>
 <script>// Domande in chat: "quanto è costato il calendario dell'avvento per Sara?" -> voci che combaciano e somma. Solo regole, niente rete.
 if(typeof module!=='undefined'&&typeof require!=='undefined')Object.assign(globalThis,require('./motore.js'));
@@ -503,7 +529,7 @@ const CITTA=new Set("roma milano napoli torino palermo genova bologna firenze ba
 const FESTE=/^(natale|pasqua|pasquetta|capodanno|epifania|befana|halloween|carnevale|ferragosto|san|santo|santa|euro|carta|contanti|bancomat|casa)$/;
 function trovaPersona(t,S){for(const m of t.matchAll(/(?:^|\s)(?:per|con|a)\s+([A-ZÀ-Ú][a-zà-ú]{2,}|[Mm]amma|[Pp]ap[àa]|[Nn]onn[aoi]|[Zz]i[ao])(?=[\s,;.!]|$)/g)){const n=cap(m[1]),w=norm(n);if((S.persone||[]).includes(n))return'';
   if(MESI.includes(w)||GIORNI.includes(w)||CITTA.has(w)||FESTE.test(w)||(S.portali||[]).some(p=>norm(p.n)===w)||(S.luoghi||[]).some(l=>norm(l.n).split(' ')[0]===w)||REGOLE.some(([,k,r])=>k==='out'&&r.test(w)))continue;return n}return''}
-const personaDi=(e,S)=>{if(e.k!=='out'||spostato(e))return'';if('chi'in e)return e.chi;const p=parole(e.desc+' '+(e.txt||''));return(S.persone||[]).find(n=>p.includes(norm(n)))||''};
+const personaDi=(e,S)=>{if(e.k!=='out'||spostato(e))return'';if('chi'in e)return e.chi;const p=parole(e.desc+(e.g?'':' '+(e.txt||'')));return(S.persone||[]).find(n=>p.includes(norm(n)))||''};
 const luogoFrase=(t,S)=>{for(const m of norm(t).matchAll(/\b(?:a|ad) ([a-z]+)/g)){const l=(S.luoghi||[]).find(l=>norm(l.n).split(' ')[0]===m[1]);if(l)return l.n;if(CITTA.has(m[1]))return cap(m[1])}return''};
 const doveDi=(e,S)=>e.luogo||luogoDi(e.d,S.luoghi||[]);
 // uscite del periodo, senza soldi spostati e al netto dei rimborsi collegati, per occasione, persona e luogo
@@ -557,7 +583,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const eur=c=>{const n=Math.abs(c),i=String(n/100|0).replace(/\B(?=(\d{3})+$)/g,'.');return(c<0?'−':'')+i+','+String(n%100).padStart(2,'0')};
 const cz=c=>c?eur(c):'';
 // ---- stato: solo su questo dispositivo
-const VERS=28,VERA=d=>/^\d{4}-\d\d-\d\d$/.test(d)&&iso(daIso(d))===d,OGGI=VERA(Q.get('oggi'))&&Q.get('oggi'),oggi=()=>OGGI||iso(new Date());
+const VERS=29,VERA=d=>/^\d{4}-\d\d-\d\d$/.test(d)&&iso(daIso(d))===d,OGGI=VERA(Q.get('oggi'))&&Q.get('oggi'),oggi=()=>OGGI||iso(new Date());
 // conti di partenza: portali liquidi e beni non liquidi (tipo inv, dep o bene)
 const CONTI={"portali": [{"n": "Carta", "t": "carta"}, {"n": "Contante", "t": "contante"}], "beni": [{"n": "Investimenti", "t": "inv"}, {"n": "Deposito vincolato", "t": "dep"}]};
 const zeri=l=>Object.fromEntries(l.map(x=>[x.n,0])),conti=()=>[...S.portali,...S.beni];
@@ -570,7 +596,7 @@ function migra(x){x={...VUOTO(),...x};x.iniziali={deb:{},...x.iniziali};for(cons
   // la spesa anticipata da un altro era una coppia prestito + spesa: ora è una voce sola a debito
   for(let i=x.voci.length-1;i>0;i--){const p=x.voci[i-1],e=x.voci[i];if(p.cat==='Prestiti'&&/^Anticipati da /.test(p.desc)&&e.k==='out'&&e.a===p.a&&e.d===p.d){e.ant=1;e.who=p.who;x.voci.splice(i-1,1);for(const q of x.dom||[])if(q.n>=i)q.n--;i--}}x.v=5}
  if(x.v<6){const inv=(x.beni.find(b=>b.t==='inv')||{}).n;for(const e of x.voci)if(e.cat==='Disinvestimenti'&&(e.nl||inv)){e.k='giro';e.to=e.acc;e.acc=e.nl||inv;delete e.cat;delete e.nl}x.cat.in=x.cat.in.filter(c=>c!=='Disinvestimenti');x.v=6}return x}
-const aggiungi=l=>{const g=S.n+1;for(const e of l){e.id=++S.n;if(l.length>1)e.g=g; // g: voci nate dalla stessa frase
+const aggiungi=l=>{l.splice(0,l.length,...l.flatMap(e=>ripartisci(e,S.voci)));const g=S.n+1;for(const e of l){e.id=++S.n;if(l.length>1)e.g=g; // g: voci nate dalla stessa frase
  if(e.cat==='Rimborsi'){const p=collega(e,S.voci);if(p)e.per=p}conBene(e,conti());S.voci.push(e)}};
 // ricorrenze: l'app non lavora da chiusa, quindi appena si apre registra tutte le scadenze passate, ognuna con la sua data
 function matura(){const g=maturate(S.ric,oggi());for(const l of g){aggiungi(l);S.auto.push(...l.map(e=>e.id))}if(g.length){ultima=0;salva()}return g.length}
