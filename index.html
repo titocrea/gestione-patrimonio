@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';connect-src https://cdn.jsdelivr.net https://latest.currency-api.pages.dev https://script.google.com https://script.googleusercontent.com;manifest-src 'self';worker-src 'self';img-src 'self' data: blob:;font-src data:;style-src 'unsafe-inline';base-uri 'none';form-action 'none';script-src 'sha256-CZcvPfgW3E6YS8QhuAllGdRxV13dgMCL5dlj/yR9LZg=' 'sha256-8rzGdXL+eTYPUmyCFPfQ4lUpGjdc/spWRzYPKP/0uYM=' 'sha256-iEyRtzhf3bry8AEp2dwCnDZVm0dDO70KdsGxT3WgOSo='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';connect-src https://cdn.jsdelivr.net https://latest.currency-api.pages.dev https://script.google.com https://script.googleusercontent.com;manifest-src 'self';worker-src 'self';img-src 'self' data: blob:;font-src data:;style-src 'unsafe-inline';base-uri 'none';form-action 'none';script-src 'sha256-5FFR+xeh8Hpj8hO9RYO1qJmVj48bd5oX+igh5lu8ieQ=' 'sha256-8rzGdXL+eTYPUmyCFPfQ4lUpGjdc/spWRzYPKP/0uYM=' 'sha256-MKpP8yURjKBGQidJZbzhnwubXM3qNHmYlXgYzL2Q7j4='">
 <title>Gestione patrimonio</title>
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Patrimonio"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0f3b2a">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="maialino-192.png"><link rel="apple-touch-icon" href="maialino-180.png">
@@ -68,7 +68,7 @@ main[data-v=registro]:not([data-r=arch]){padding-top:0}
 table{width:100%;border-collapse:collapse;table-layout:fixed}td,th{padding:7px 0;font-weight:400;text-align:left;vertical-align:top;overflow-wrap:anywhere;border-bottom:1px solid var(--riga)}td.n,th.n{text-align:right;white-space:nowrap;overflow-wrap:normal}td.n{font:600 16px/1.4 var(--ft);font-variant-numeric:lining-nums tabular-nums!important}td+td,th+th{padding-left:8px}
 thead th{font-size:14px;color:var(--dim);vertical-align:bottom}thead th:first-child{font:800 19px/1.3 var(--fd);color:var(--verde)}.t1 td,.t1 td.n{font-weight:800;border-bottom:0;border-top:1px solid var(--ink)}td.z{color:var(--dim)}tr.pic td{font-size:15px;color:var(--dim)}tr[data-ym]{cursor:pointer}td.n button{height:30px;margin:-4px 0;text-decoration:underline;text-decoration-color:#1d5a42;text-underline-offset:4px}
 .due2{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.due2 b{font:700 17px var(--fd)}
-.cfr td:first-child{width:36%}.cfr td.n{width:32%}.passi{padding:0 0 6px 20px;font-size:15px}.passi li{padding-bottom:9px}.passi .b{display:block;margin-top:7px}.mod [aria-invalid]{border:2px solid var(--rosso)}.mod{display:grid}.mod label{font-size:15px;color:var(--dim);padding-bottom:4px}.mod input,.mod select,.mod textarea{width:100%;height:48px;margin-bottom:13px;padding:0 12px;border:1px solid #1d5a42b0;border-radius:4px;background:#fffbee;color:var(--ink)}.mod textarea{height:150px;padding:10px 12px;font-size:14px}.mod .sp{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);font-size:16px}.mod input[type=checkbox]{width:22px;height:22px;margin:0;accent-color:var(--verde)}
+.cfr td:first-child{width:36%}.cfr td.n{width:32%}.passi{padding:0 0 6px 20px;font-size:15px}.passi li{padding-bottom:9px}.passi .b{display:block;margin-top:7px}.mod [aria-invalid]{border:2px solid var(--rosso)}.mod{display:grid}.mod .sce{display:flex;gap:10px;align-items:flex-start;padding:9px 0;color:inherit;border-bottom:1px solid var(--riga)}.sce input{flex:none}.mod label{font-size:15px;color:var(--dim);padding-bottom:4px}.mod input,.mod select,.mod textarea{width:100%;height:48px;margin-bottom:13px;padding:0 12px;border:1px solid #1d5a42b0;border-radius:4px;background:#fffbee;color:var(--ink)}.mod textarea{height:150px;padding:10px 12px;font-size:14px}.mod .sp{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);font-size:16px}.mod input[type=checkbox]{width:22px;height:22px;margin:0;accent-color:var(--verde)}
 input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
 
 footer{position:relative;z-index:2;background:var(--i-pelle_piede) 50% 0/100% max(112%,calc(min(100vw,600px)*.344)) no-repeat #0f3b2a;padding:15px 0 max(7px,env(safe-area-inset-bottom));box-shadow:0 -3px 8px #0006}
@@ -303,8 +303,33 @@ function celle(t){const sep=t.includes('\t')?'\t':(t.split('\n')[0].match(/;/g)|
  for(let i=0;i<t.length;i++){const x=t[i];if(q){if(x==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=x}
   else if(x==='"'&&!c)q=true;else if(x===sep){R[R.length-1].push(c);c=''}else if(x==='\n'){R[R.length-1].push(c.replace(/\r$/,''));c='';R.push([])}else c+=x}
  R[R.length-1].push(c);return R}
-function importa(testo,portali=PORTALI){const righe=celle(testo),voci=[],scartate=[];let arch=0;const DT=/^\s*(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})\s*$/;let lato=null;
- for(const r of righe){const cel=r.map(x=>x.trim());
+// file Excel (.xlsx): zip + XML, letto col solo browser. Restituisce [{nome,righe:[[testo]]}]; le date diventano gg/mm/aaaa
+async function leggiExcel(buf){const b=new Uint8Array(buf),v=new DataView(b.buffer,b.byteOffset,b.byteLength),td=new TextDecoder(),F=new Map();
+ let e=b.length-22;while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw Error('zip');
+ for(let i=v.getUint16(e+10,true),p=v.getUint32(e+16,true);i--;){if(v.getUint32(p,true)!==0x02014b50)throw Error('zip');const nl=v.getUint16(p+28,true);
+  F.set(td.decode(b.subarray(p+46,p+46+nl)),{m:v.getUint16(p+10,true),l:v.getUint32(p+20,true),o:v.getUint32(p+42,true)});p+=46+nl+v.getUint16(p+30,true)+v.getUint16(p+32,true)}
+ const xml=async n=>{const f=F.get(n);if(!f)return null;const s=f.o+30+v.getUint16(f.o+26,true)+v.getUint16(f.o+28,true),d=b.subarray(s,s+f.l);
+  const t=f.m?await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text():td.decode(d);return new DOMParser().parseFromString(t,'application/xml')};
+ const tt=(x,n)=>x?[...x.getElementsByTagNameNS('*',n)]:[],testo=x=>tt(x,'t').filter(t=>t.parentNode.localName!=='rPh').map(t=>t.textContent).join('');
+ const wb=await xml('xl/workbook.xml'),rel=new Map(tt(await xml('xl/_rels/workbook.xml.rels'),'Relationship').map(r=>[r.getAttribute('Id'),r.getAttribute('Target')]));if(!wb)throw Error('excel');
+ const str=tt(await xml('xl/sharedStrings.xml'),'si').map(testo),st=await xml('xl/styles.xml'),fmt=new Map(tt(st,'numFmt').map(f=>[f.getAttribute('numFmtId'),f.getAttribute('formatCode')||'']));
+ const data=i=>i>=14&&i<=17||i===22||i>=27&&i<=36||i>=50&&i<=58||/[dy]|mmm/i.test((fmt.get(String(i))||'').replace(/"[^"]*"|\\.|\[[^\]]*\]/g,'')),xfs=tt(tt(st,'cellXfs')[0],'xf').map(x=>data(+x.getAttribute('numFmtId')));
+ const d1904=/^(1|true)$/.test(tt(wb,'workbookPr')[0]?.getAttribute('date1904')||'')?1462:0,due=n=>String(n).padStart(2,'0');
+ const giorno=n=>{const g=new Date(Date.UTC(1899,11,30)+Math.floor(n+d1904+1e-6)*864e5);return due(g.getUTCDate())+'/'+due(g.getUTCMonth()+1)+'/'+g.getUTCFullYear()};
+ const o=[];for(const s of tt(wb,'sheet')){const id=[...s.attributes].find(a=>a.localName==='id'&&a.prefix),t=id&&rel.get(id.value);if(!t)continue;const x=await xml(t[0]==='/'?t.slice(1):'xl/'+t),righe=[];if(!x)continue;
+  for(const r of tt(x,'row')){const c=[];for(const e of tt(r,'c')){const ref=(e.getAttribute('r')||'').match(/^[A-Z]+/),i=ref?[...ref[0]].reduce((n,l)=>n*26+l.charCodeAt(0)-64,0)-1:c.length,k=e.getAttribute('t')||'n',val=tt(e,'v')[0]?.textContent??'';while(c.length<i)c.push('');
+    const n=+val;c[i]=k==='s'?str[+val]||'':k==='inlineStr'?testo(e):k==='e'?'':k!=='n'||val===''||!Number.isFinite(n)?val:xfs[+(e.getAttribute('s')||0)]&&n>1?giorno(n):Number.isInteger(+n.toFixed(6))?String(+n.toFixed(6)):n.toFixed(2).replace('.',',')}
+   righe.push(c)}
+  o.push({nome:s.getAttribute('name')||'',righe})}
+ return o}
+// schede di un file Excel: quelle coi registri (intestazione «Motivazione»), con proposta di quali importare; vuota = nell'app non ci sono ancora voci
+function scegliSchede(f,portali,vuota){const con=[],senza=[];for(const s of f){if(!s.righe.some(r=>r.some(c=>/motivazione/i.test(c)))){senza.push(s.nome);continue}const r=importa(s.righe,portali);if(r.arch&&!vuota||!r.voci.length)senza.push(s.nome);else con.push({nome:s.nome,r,si:1})}
+ const ord=con.filter(x=>!x.r.arch).sort((a,b)=>b.r.voci.length-a.r.voci.length);
+ ord.forEach((x,i)=>{for(const y of ord.slice(0,i)){if(!y.si)continue;const c=new Map();for(const e of y.r.voci)c.set(firma(e),(c.get(firma(e))||0)+1);let q=0;for(const e of x.r.voci){const n=c.get(firma(e))||0;if(n){q++;c.set(firma(e),n-1)}}if(q>=3&&q>=x.r.voci.length*.8){x.si=0;x.come=y.nome;x.q=q;break}}});
+ const a=con.find(x=>x.r.arch);if(a){const tot=ord.reduce((n,x)=>n+(x.si?x.r.voci.length:0),0);if(a.r.voci.length>=tot)ord.forEach(x=>{x.si=0;x.come=x.come||a.nome});else a.si=0}
+ return{con,senza}}
+function importa(testo,portali=PORTALI){const righe=Array.isArray(testo)?testo:celle(testo),voci=[],scartate=[];let arch=0;const DT=/^\s*(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})\s*$/;let lato=null;
+ for(const r of righe){const cel=r.map(x=>(x||'').trim());
   if(!lato&&cel.some(x=>/motivazione/i.test(x))){lato={};if(cel.some(x=>/^conto$/i.test(x)))arch=1;let k=null;for(let i=cel.length-1;i>=0;i--){if(/entrata/i.test(cel[i]))k='in';else if(/spesa/i.test(cel[i]))k='out';if(/^data$/i.test(cel[i])&&k)lato[i]=k}continue}
   const dt=cel.map((x,i)=>DT.test(x)?i:-1).filter(i=>i>=0);
   dt.forEach((p,j)=>{const f=cel.slice(p+1,dt[j+1]??cel.length).filter(x=>x!==''&&x!=='€'),[imp='-',cat='-',...sp]=f;if(/^[-–—€\s]*$/.test(imp))return;
@@ -405,7 +430,7 @@ function schede(S,oggi,ora=''){
  // giroconti e nuovi valori dei beni: senza questi i saldi non tornano con i due registri
  const spo=S.voci.filter(e=>e.k==='giro'&&e.a).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0).map(e=>[seriale(e.d),e.a/100,e.val?'Nuovo valore':testo(e.acc),testo(e.to),testo(e.desc)]);
  return[registro,patrimonio,rendiconti,scheda('Spostamenti',[{n:'Spostamenti tra conti',bg:'#5f6368',fg:'#ffffff',col:[['Data','d',105],['Ammontare Cifra','e',120],['Da','t',175],['A','t',330],['Specifica','t',330]],r:spo}])]}
-if(typeof module!=='undefined')module.exports={schede,attese,seriale,leggiPagamento,cifraMista,trovaConti,sposta,conBene,leggiValore,liquido,uguali,radice,saldaDebito,FOGLIO,FISSE,ennesima,scadenze,prossima,maturate,alMese,leggiRicorrenza,natura,fuori,collega,aperto,mappa,categoria,REGOLE,cap,cifre,cent,iso,daIso,spostato,GIORNI,leggi,leggiTutto,rendiconto,saldi,importa,nuove,daFoglio,piuMesi,norm,MESI,CATEGORIE};
+if(typeof module!=='undefined')module.exports={leggiExcel,scegliSchede,schede,attese,seriale,leggiPagamento,cifraMista,trovaConti,sposta,conBene,leggiValore,liquido,uguali,radice,saldaDebito,FOGLIO,FISSE,ennesima,scadenze,prossima,maturate,alMese,leggiRicorrenza,natura,fuori,collega,aperto,mappa,categoria,REGOLE,cap,cifre,cent,iso,daIso,spostato,GIORNI,leggi,leggiTutto,rendiconto,saldi,importa,nuove,daFoglio,piuMesi,norm,MESI,CATEGORIE};
 </script>
 <script>// Domande in chat: "quanto è costato il calendario dell'avvento per Sara?" -> voci che combaciano e somma. Solo regole, niente rete.
 if(typeof module!=='undefined'&&typeof require!=='undefined')Object.assign(globalThis,require('./motore.js'));
@@ -500,7 +525,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const eur=c=>{const n=Math.abs(c),i=String(n/100|0).replace(/\B(?=(\d{3})+$)/g,'.');return(c<0?'−':'')+i+','+String(n%100).padStart(2,'0')};
 const cz=c=>c?eur(c):'';
 // ---- stato: solo su questo dispositivo
-const VERS=23,VERA=d=>/^\d{4}-\d\d-\d\d$/.test(d)&&iso(daIso(d))===d,OGGI=VERA(Q.get('oggi'))&&Q.get('oggi'),oggi=()=>OGGI||iso(new Date());
+const VERS=24,VERA=d=>/^\d{4}-\d\d-\d\d$/.test(d)&&iso(daIso(d))===d,OGGI=VERA(Q.get('oggi'))&&Q.get('oggi'),oggi=()=>OGGI||iso(new Date());
 // conti di partenza: portali liquidi e beni non liquidi (tipo inv, dep o bene)
 const CONTI={"portali": [{"n": "Carta", "t": "carta"}, {"n": "Contante", "t": "contante"}], "beni": [{"n": "Investimenti", "t": "inv"}, {"n": "Deposito vincolato", "t": "dep"}]};
 const zeri=l=>Object.fromEntries(l.map(x=>[x.n,0])),conti=()=>[...S.portali,...S.beni];
@@ -778,19 +803,26 @@ function pagSaldo(){const nuovo=sel.nuovo,s=saldi(S.voci,S.iniziali),g=nuovo?(nu
 // importo in cifre di ottone in rilievo, composte sulla targa del caveau
 function cifre3d(t){const L=[...t],A=SCENE.cifre,K='0123456789.,−•',w=L.reduce((t,x)=>t+A.adv[x],0),k=100*A.u*Math.min(1,4.8/w),tw=100*A.tw*Math.min(1,4.8/w);
  return`<div class="cif" aria-hidden="true" style="top:${100*(A.y+A.h*.6)}%">${L.map(x=>`<i style="width:${(A.adv[x]*k).toFixed(3)}cqw"><u style="width:${tw.toFixed(3)}cqw;margin-left:${((A.adv[x]*k-tw)/2).toFixed(3)}cqw;background-position:${(K.indexOf(x)/(K.length-1)*100).toFixed(3)}% 0"></u></i>`).join('')}</div>`}
-function pagImporta(){return testa('Importa dal foglio')+foglio(`<p>Nel foglio seleziona i registri Uscite ed Entrate con le intestazioni, copia e incolla qui. In alternativa scarica il foglio come CSV e scegli il file.</p><p class="nota" style="padding:8px 0">I dati restano su questo dispositivo. «Spese Durante Uscita» diventa Cibo, Trasporti, Regali o Svago in base alla specifica, e la voce resta segnata «in uscita». Se poi correggi una voce qui, non importare di nuovo la sua riga.</p><div class="mod"><label for="inc">Righe copiate</label><textarea id="inc" spellcheck="false"></textarea></div>${msg?`<p role="status">${esc(msg)}</p>`:''}<div class="pul"><button class="b si" data-az="importa">Importa</button><label class="b">Scegli il CSV<input type="file" id="fcsv" accept=".csv,.tsv,.txt,text/csv"></label><button class="b" data-va="impostazioni">Annulla</button></div>`)}
+function pagImporta(){if(exl)return pagExcel();return testa('Importa dal foglio')+foglio(`<p><b>Dall'iPhone:</b> nell'app Google Sheets apri il foglio, poi i tre puntini, Share &amp; export, Send a copy, Excel. Salvalo in Files e sceglilo qui.</p><p style="padding-top:8px"><b>Dal computer:</b> File, Scarica, Excel, e scegli il file. Oppure copia i registri Uscite ed Entrate con le intestazioni e incollali qui.</p><p class="nota" style="padding:8px 0">I dati restano su questo dispositivo. «Spese Durante Uscita» diventa Cibo, Trasporti, Regali o Svago in base alla specifica, e la voce resta segnata «in uscita». Se poi correggi una voce qui, non importare di nuovo la sua riga.</p><div class="mod"><label for="inc">Righe copiate</label><textarea id="inc" spellcheck="false"></textarea></div>${msg?`<p role="status">${esc(msg)}</p>`:''}<div class="pul"><button class="b si" data-az="importa">Importa</button><label class="b">Scegli il file<input type="file" id="fcsv" accept=".xlsx,.csv,.tsv,.txt,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label><button class="b" data-va="impostazioni">Annulla</button></div>`)}
 const PAG={chat:pagChat,registro:pagRegistro,patrimonio:pagPatrimonio,impostazioni:pagImpostazioni,voce:pagVoce,saldo:pagSaldo,importa:pagImporta,quadra:pagQuadra,ric:pagRic,cat:pagCat,pass:pagPass,apribk:pagApriBk,pag:pagPag,arc:pagArc,confronta:()=>pagConfronta()},SOTTO={quadra:'patrimonio',saldo:'patrimonio',importa:'impostazioni',ric:'patrimonio',cat:'impostazioni',pass:'impostazioni',apribk:'impostazioni',pag:'impostazioni',arc:'impostazioni',confronta:'impostazioni'};
 function testata(){const s=saldi(S.voci,S.iniziali),om=oggi().slice(0,7);$('disp').textContent=cop('liq',s.tliq);$('occ').setAttribute('aria-label',vis.liq?`Liquido ${eur(s.tliq)}. Nascondi`:'Liquido nascosto. Mostra');$('occ').querySelector('i').innerHTML=OCCHIO(vis.liq);$('spl').textContent='Speso a '+nomeMese(om);$('spe').textContent=eur(rendiconto(S.voci,om,S.portali).eff.out)}
 function disegna(tieni){const M=$('main'),y=M.scrollTop;$('err').textContent=errSalva;$('err').hidden=!errSalva;
  const att=vista==='voce'?prima:SOTTO[vista]||vista;$('nav').innerHTML=VISTE.map(([k,t])=>`<button data-v="${k}"${k===att?' aria-current="page"':''}>${t}</button>`).join('');$('ing').toggleAttribute('aria-current',att==='impostazioni');
  $('form').hidden=vista!=='chat';M.dataset.v=vista;M.dataset.r=reg;document.querySelector('header').hidden=vista!=='chat'&&!errSalva;$('finta').hidden=!finta;try{testata();M.innerHTML=PAG[vista]()}catch(x){M.innerHTML=foglio(`<p>Questa pagina non si apre (${esc(x.message)}). I dati ci sono ancora: salva un backup.</p><div class="pul"><button class="b si" data-az="esporta">Salva backup</button></div>`)}M.scrollTop=tieni?y:vista==='chat'?1e9:0}
-const vai=v=>{if(v!=='quadra')veri={};vista=v;msg='';conferma='';disegna()};
+const vai=v=>{if(v!=='quadra')veri={};if(v!=='importa')exl=null;vista=v;msg='';conferma='';disegna()};
 $('ing').onclick=()=>vai('impostazioni');
 const occhio=g=>{vis[g]=!vis[g];disegna(1)};$('occ').onclick=()=>occhio('liq');
 $('nav').onclick=e=>{const v=e.target.dataset.v;if(v==='registro')reg='arch';if(v)vai(v)};
 function assegna(i,c){const x=S.voci[i];daFoglio(x);x.cat=c||null;if(x.usc&&spostato(x))delete x.usc;conBene(x,conti());
  const w=norm(x.desc).split(/[^a-z]+/).find(p=>p.length>3&&!/^(euro|dell|alla|allo|dalla|cosa|nuov)/.test(p));if(w&&x.cat)S.imparate[x.k][w]=x.cat;ultima=0;salva();disegna()}
-async function leggiFoglio(t){const r=importa(t,S.portali);if(r.arch&&S.voci.length){msg='Queste righe vengono dalla scheda Registro (app), che scrive l\'app: le voci ci sono già. Per riprenderle da lì l\'app dev\'essere vuota.';return disegna()}const n=nuove(S.voci,r.voci);
+let exl=null;
+async function leggiTabella(f){const b=await f.arrayBuffer(),h=new Uint8Array(b);if(h[0]!==80||h[1]!==75)return leggiFoglio(new TextDecoder().decode(b));
+ let l;try{l=await leggiExcel(b)}catch(x){msg='Non riesco a leggere questo file. Riscaricalo in formato Excel (.xlsx).';return disegna()}
+ const s=scegliSchede(l,S.portali,!S.voci.length);if(!s.con.length){msg=`Nessun registro trovato nelle schede: ${l.map(x=>x.nome).join(', ')}. Servono le colonne Data, Ammontare, Categoria - Motivazione e Specifica.`;return disegna()}
+ msg='';if(s.con.length===1&&!s.senza.length)return unisci(s.con[0].r);exl=s;disegna()}
+function pagExcel(){const pl=(n,a,b)=>n+' '+(n===1?a:b),q=(x,k)=>x.r.voci.filter(e=>e.k===k).length;return testa('Importa dal foglio')+foglio(`<p>Schede con i registri. Togli la spunta a quelle da non importare.</p><div class="mod">${exl.con.map((x,i)=>`<label class="sce"><input type="checkbox" data-xl="${i}"${x.si?' checked':''}><span><b>${esc(x.nome)}</b><br>${pl(q(x,'out'),'uscita','uscite')} e ${pl(q(x,'in'),'entrata','entrate')}, dal ${dcorta(x.r.voci[0].d)} al ${dcorta(x.r.voci.at(-1).d)}${x.r.scartate.length?`, ${pl(x.r.scartate.length,'riga non letta','righe non lette')}`:''}.${x.come?` Le stesse voci sono in «${esc(x.come)}».`:''}</span></label>`).join('')}</div>${exl.senza.length?`<p class="nota" style="padding:8px 0">Senza movimenti da importare: ${esc(exl.senza.join(', '))}.</p>`:''}${msg?`<p role="status">${esc(msg)}</p>`:''}<div class="pul"><button class="b si" data-az="importaxl">Importa</button><button class="b" data-az="viaxl">Annulla</button></div>`)}
+async function leggiFoglio(t){return unisci(importa(t,S.portali))}
+async function unisci(r){if(r.arch&&S.voci.length){msg='Queste righe vengono dalla scheda Registro (app), che scrive l\'app: le voci ci sono già. Per riprenderle da lì l\'app dev\'essere vuota.';return disegna()}const n=nuove(S.voci,r.voci);
  if(!r.voci.length){msg='Nessun movimento trovato: servono le colonne Data, Ammontare, Categoria e Specifica.';return disegna()}
  if(n.length&&!await conserva('importare dal foglio'))return;n.forEach(adatta);n.forEach(e=>conBene(e,conti()));for(const e of n)if(e.cat&&!S.cat[e.k].includes(e.cat))S.cat[e.k].push(e.cat);
  const ini=saldi(S.voci,S.iniziali);for(const e of n)e.id=++S.n;const anc=S.dom.map(x=>S.voci[x.n-1]);S.voci=[...S.voci,...n].map((e,i)=>[e,i]).sort((a,b)=>a[0].d<b[0].d?-1:a[0].d>b[0].d?1:a[1]-b[1]).map(x=>x[0]);
@@ -823,6 +855,9 @@ const AZ={
  blocca,
  elimconto(){const{g,n}=sel,l=g==='liq'?S.portali:S.beni;l.splice(l.findIndex(x=>x.n===n),1);delete S.iniziali[g][n];salva();vai('patrimonio')},
  importa(){leggiFoglio($('inc').value)},
+ viaxl(){exl=null;msg='';vai('impostazioni')},
+ importaxl(){const l=exl.con.filter((x,i)=>{x.si=document.querySelector(`[data-xl="${i}"]`).checked?1:0;return x.si}),a=l.some(x=>x.r.arch);if(!l.length){msg='Scegli almeno una scheda.';return disegna(1)}if(a&&l.length>1){msg='«Registro (app)» contiene già anche le altre schede: scegli quella oppure le altre.';return disegna(1)}
+  exl=null;msg='';return unisci({voci:l.flatMap(x=>x.r.voci).sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:0),scartate:l.flatMap(x=>x.r.scartate),...a?{arch:1}:{}})},
  elimina(){if(conferma!=='elimina'){conferma='elimina';return disegna(1)}const id=S.voci[sel].id;togliVoce(sel);for(const e of S.voci)if(e.per===id)delete e.per;ultima=0;salva();vai(prima)},
  salvavoce(){const e=S.voci[sel],dprima=e.d,a=cifra($('va').value);if(!$('vd').value)return $('vd').focus();if(!(a>0)&&!(e.val&&Number.isFinite(a))){$('va').setAttribute('aria-invalid','true');return $('va').focus()}
   if($('vda')&&$('vda').value===$('vdb').value)return $('vdb').focus();daFoglio(e);e.a=a;delete e.dub;if($('vda')){e.acc=$('vda').value;e.to=$('vdb').value}e.d=$('vd').value;e.desc=$('vs').value.trim()||e.desc;if(e.k!=='giro'){e.k=$('vk').value;e.cat=$('vc').value||null;e.acc=$('vp').value;const v=k=>$(k)?$(k).value.trim():null;if($('vl')&&e.cat==='Rimborsi'){if(v('vl'))e.per=+v('vl');else delete e.per}else if(e.cat!=='Rimborsi')delete e.per;if($('vw')){if(v('vw'))e.who=cap(v('vw'));else delete e.who}
@@ -874,7 +909,7 @@ function porta(m=''){copriP(0);prima1='';passo=lock?'apri':'crea';const p=$('pw'
 function dentro(){$('pmsg').textContent=$('pw').value='';$('pw').blur();$('porta').classList.add('apre');setTimeout(()=>{if(chiave)$('porta').hidden=true},600);navigator.storage?.persist?.();matura();aperto_il=oggi();copri();vai('chat');aggiornaValori();leggiPagamenti();mandaFoglio();cercaV()}
 async function esci(){if(!finta)return;if(!chiave)return location.reload();try{const[x]=await carica(chiave);if(!finta)return;S=x;finta=0;copri();vai('chat')}catch{blocca()}} // finta resta accesa finché non ci sono di nuovo i dati veri: una voce inviata nel mezzo non deve salvare quelli inventati
 $('esci').onclick=async()=>{await esci();$('avv').textContent='';if($('frase').value)$('frase').focus()};
-async function blocca(){porta();$('go').disabled=true;await finito();chiave=null;finta=0;errSalva='';S=VUOTO();veri={};bkFile=pronto=scorta=arrivo=null;sel=-1;vista='chat';copri();$('frase').value='';$('avv').textContent='';$('main').replaceChildren();$('disp').textContent=$('spe').textContent='';$('go').disabled=false}
+async function blocca(){porta();$('go').disabled=true;await finito();chiave=null;finta=0;errSalva='';S=VUOTO();veri={};exl=null;bkFile=pronto=scorta=arrivo=null;sel=-1;vista='chat';copri();$('frase').value='';$('avv').textContent='';$('main').replaceChildren();$('disp').textContent=$('spe').textContent='';$('go').disabled=false}
 async function nuovaCassaforte(p,dati){const k=await impK(rb(32)),l=await avvolgi(k,p);S=dati;bk={sporco:1,da:oggi()};const d=await cifraB(k,testoS()),o={lock:l,bk,dati:d,copia:null,prima:null};let c=0;await tx('readwrite',s=>{c=0;const g=s.get('lock');g.onsuccess=()=>{if(g.result&&g.result.c!==lock?.c)c=1;else for(const q in o)s.put(o[q],q)}});if(c)throw Error('Password già creata in un\'altra finestra: usa quella.');miei.add(noto=d.iv);lascia();sospeso=scorta=null;lock=l;chiave=k;try{localStorage.removeItem(K)}catch{}}
 const vecchi=()=>{try{const x=localStorage.getItem(K);return x?leggiTesto(x):VUOTO()}catch{return VUOTO()}}; // dati della prima prova, non cifrati
 {const[x,y,w,h]=SCENE.porta;$('fp').style.cssText=pos(SCENE.porta);$('sotto').style.top=100*(y+h+.022)+'%'}
@@ -920,7 +955,7 @@ $('main').onchange=async e=>{const x=e.target;if(x.dataset.i!=null)return assegn
  if(x.id==='sa'){$('sa-oro').hidden=x.value!=='oro';$('sa-t212').hidden=x.value!=='t212';return}
  if(x.id==='rk'){$('rwb').hidden=x.value!=='deb';$('rpb').hidden=x.value==='deb';const c=$('rc').value;$('rc').innerHTML=scelte({k:x.value==='in'?'in':'out',cat:null});$('rc').value=c;if($('rc').selectedIndex<0)$('rc').selectedIndex=0;return}
  if(x.id==='vk'){$('vc').innerHTML=scelte({k:x.value,cat:null});return}
- if(x.id==='fcsv'&&x.files[0])return leggiFoglio(await x.files[0].text());
+ if(x.id==='fcsv'&&x.files[0])return leggiTabella(x.files[0]);
  if(x.id==='fback'&&x.files[0]){try{const d=await leggiFile(x.files[0]);if(finta)await esci(),vai('impostazioni');if(d.lock){bkFile=d;return vai('apribk')}delete d.app;return void await proponi(leggiTesto(JSON.stringify(d)))}catch(x){msg=x.message===NUOVA?NUOVA:'Questo file non è un backup di questa app.'}disegna(1)}};
 // nella dimostrazione si possono fare domande, ma una voce scritta lì andrebbe persa: resta nel campo, pronta da inviare dopo l'uscita
 const solaVista=()=>{$('avv').textContent=!chiave?'Qui i dati non si possono salvare, quindi non registro niente.':'Nella dimostrazione non registro niente: tocca «Esci» e invia di nuovo.'};
